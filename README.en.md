@@ -25,15 +25,6 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for
 
 <img src="./docs/screenshot-settings.png" alt="Settings page" width="600" />
 
-## Annotation Examples
-
-<table>
-  <tr>
-    <td><img src="./docs/annotation-example-1.png" alt="Annotation example 1" width="400" /></td>
-    <td><img src="./docs/annotation-example-2.png" alt="Annotation example 2" width="400" /></td>
-  </tr>
-</table>
-
 ## Features
 
 - **Canvas bounding-box annotation** — drag to draw rectangles on images with real-time preview; HiDPI-aware

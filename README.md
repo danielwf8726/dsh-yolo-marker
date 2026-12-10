@@ -25,15 +25,6 @@
 
 <img src="./docs/screenshot-settings.png" alt="设置页面" width="600" />
 
-## 标注效果
-
-<table>
-  <tr>
-    <td><img src="./docs/annotation-example-1.png" alt="标注示例 1" width="400" /></td>
-    <td><img src="./docs/annotation-example-2.png" alt="标注示例 2" width="400" /></td>
-  </tr>
-</table>
-
 ## 功能
 
 - **Canvas 框选标注** — 在图片上拖拽绘制矩形边界框，实时预览，支持 HiDPI 屏幕
