@@ -19,7 +19,7 @@
 
 ### 标注页面
 
-<img src="./docs/screenshot-annotate.png" alt="标注页面" width="800" />
+<img src="./docs/screenshot-annotate-v2.png" alt="标注页面" width="800" />
 
 ### 设置页面
 

@@ -19,7 +19,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for
 
 ### Annotation Page
 
-<img src="./docs/screenshot-annotate.png" alt="Annotation page" width="800" />
+<img src="./docs/screenshot-annotate-v2.png" alt="Annotation page" width="800" />
 
 ### Settings Page
 
