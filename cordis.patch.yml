@@ -1,0 +1,26 @@
+# ============================================================================
+# dsh-yolo-marker —— DSH bundle patch
+# ----------------------------------------------------------------------------
+# 本地开发挂载（link 到源码目录）：
+#   dsh plugin --profile web add link:/Users/danielwu/.dsh/im/blue_fat_fish_feishu/dsh-yolo-marker
+# 发布后：
+#   dsh plugin --profile web add dsh-yolo-marker
+#
+# ⚠️ name: 必须与包名完全一致，否则表现为「装上了但设置页 404」。
+# ============================================================================
+
+- insert:
+    - id: yolo-marker
+      name: dsh-yolo-marker
+      config:
+        enabled: true
+        # 输入文件夹：存放原始图片
+        inputDir: ""
+        # 输出文件夹：存放 YOLO 格式标注数据
+        outputDir: ""
+        # 默认类别列表（可增删改）
+        classes: []
+        # train/val 拆分比例（0-1）
+        valRatio: 0.2
+        # 图片格式白名单
+        imageExts: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-yolo-marker",
+  "version": "0.1.0",
+  "description": "DSH plugin: YOLO object detection annotation tool. Canvas bounding-box labeling, class management, one-click export to YOLO training dataset (images/labels + train/val split + data.yaml).",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "yolo",
+    "annotation",
+    "object-detection",
+    "bounding-box",
+    "computer-vision"
+  ],
+  "author": "dsh-yolo-marker contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielwf8726/dsh-yolo-marker.git"
+  },
+  "homepage": "https://github.com/danielwf8726/dsh-yolo-marker#readme",
+  "bugs": {
+    "url": "https://github.com/danielwf8726/dsh-yolo-marker/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1"
+  },
+  "scripts": {
+    "test": "node --check index.js && node --check lib/client.js && echo 'Syntax OK'"
+  },
+  "license": "MIT"
+}
