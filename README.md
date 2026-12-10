@@ -15,6 +15,16 @@
 > **dsh-yolo-marker 是 DeepSeek Harness 的插件，不是独立应用。**
 > 需要先安装 DSH，再通过插件市场或 CLI 安装到某个 profile。
 
+## 界面预览
+
+### 标注页面
+
+<img src="./docs/screenshot-annotate.png" alt="标注页面" width="800" />
+
+### 设置页面
+
+<img src="./docs/screenshot-settings.png" alt="设置页面" width="600" />
+
 ## 标注效果
 
 <table>

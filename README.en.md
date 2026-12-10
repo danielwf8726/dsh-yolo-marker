@@ -15,6 +15,16 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for
 > **dsh-yolo-marker is a DeepSeek Harness plugin, not a standalone application.**
 > Install DSH first, then add this plugin via the Plugin Marketplace or CLI.
 
+## UI Preview
+
+### Annotation Page
+
+<img src="./docs/screenshot-annotate.png" alt="Annotation page" width="800" />
+
+### Settings Page
+
+<img src="./docs/screenshot-settings.png" alt="Settings page" width="600" />
+
 ## Annotation Examples
 
 <table>
