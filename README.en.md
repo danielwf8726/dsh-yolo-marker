@@ -15,6 +15,15 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for
 > **dsh-yolo-marker is a DeepSeek Harness plugin, not a standalone application.**
 > Install DSH first, then add this plugin via the Plugin Marketplace or CLI.
 
+## Annotation Examples
+
+<table>
+  <tr>
+    <td><img src="./docs/annotation-example-1.png" alt="Annotation example 1" width="400" /></td>
+    <td><img src="./docs/annotation-example-2.png" alt="Annotation example 2" width="400" /></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Canvas bounding-box annotation** — drag to draw rectangles on images with real-time preview; HiDPI-aware

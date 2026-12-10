@@ -60,5 +60,8 @@
   "scripts": {
     "test": "node --check index.js && node --check lib/client.js && echo 'Syntax OK'"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
 }

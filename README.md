@@ -15,6 +15,15 @@
 > **dsh-yolo-marker 是 DeepSeek Harness 的插件，不是独立应用。**
 > 需要先安装 DSH，再通过插件市场或 CLI 安装到某个 profile。
 
+## 标注效果
+
+<table>
+  <tr>
+    <td><img src="./docs/annotation-example-1.png" alt="标注示例 1" width="400" /></td>
+    <td><img src="./docs/annotation-example-2.png" alt="标注示例 2" width="400" /></td>
+  </tr>
+</table>
+
 ## 功能
 
 - **Canvas 框选标注** — 在图片上拖拽绘制矩形边界框，实时预览，支持 HiDPI 屏幕
