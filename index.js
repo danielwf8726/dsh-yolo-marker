@@ -242,12 +242,14 @@ export default {
     const images = scanImages(inputDir, cfg.imageExts)
     if (!images.length) return send(res, 400, { error: '输入文件夹中没有图片' })
 
-    // 收集有标注的图片
+    // 收集有标注的图片，并预读标注内容到内存（因为后面要清空 outputDir）
     const annotated = []
+    const annContents = new Map() // rel -> string
     for (const rel of images) {
       const annFile = annotationPath(outputDir, rel)
       if (fs.existsSync(annFile)) {
         annotated.push(rel)
+        annContents.set(rel, fs.readFileSync(annFile, 'utf8'))
       }
     }
 
@@ -286,19 +288,18 @@ export default {
     ]
     for (const d of dirs) fs.mkdirSync(d, { recursive: true })
 
-    // 复制文件
+    // 复制文件（标注从内存写入，不依赖已删除的 outputDir）
     let copied = 0
     for (const rel of annotated) {
       const split = valSet.has(rel) ? 'val' : 'train'
       const srcImg = safeJoin(inputDir, rel)
       const dstImg = path.join(outputDir, 'images', split, rel)
-      const srcAnn = annotationPath(outputDir, rel)
       const dstAnn = path.join(outputDir, 'labels', split, path.parse(rel).dir, path.parse(rel).name + '.txt')
 
       fs.mkdirSync(path.dirname(dstImg), { recursive: true })
       fs.mkdirSync(path.dirname(dstAnn), { recursive: true })
       fs.copyFileSync(srcImg, dstImg)
-      fs.copyFileSync(srcAnn, dstAnn)
+      fs.writeFileSync(dstAnn, annContents.get(rel), 'utf8')
       copied++
     }
 
