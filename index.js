@@ -49,6 +49,7 @@ function scanImages(dir, exts, prefix = '') {
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
+      if (entry.name === 'labels') continue // 跳过标注目录
       results.push(...scanImages(full, exts, rel))
     } else if (exts.includes(path.extname(entry.name).toLowerCase())) {
       results.push(rel)
@@ -68,10 +69,10 @@ function writeJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')
 }
 
-/** 获取标注文件路径（与图片同目录，扩展名 .txt，存在 inputDir 内） */
+/** 获取标注文件路径（存在 inputDir/labels/ 下，与图片分开） */
 function annotationPath(inputDir, imageRel) {
   const parsed = path.parse(imageRel)
-  return path.join(inputDir, parsed.dir, parsed.name + '.txt')
+  return path.join(inputDir, 'labels', parsed.dir, parsed.name + '.txt')
 }
 
 /** 获取图片在输出目录的对应路径 */
