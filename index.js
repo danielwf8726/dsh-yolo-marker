@@ -68,10 +68,10 @@ function writeJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')
 }
 
-/** 获取标注文件路径（与图片同目录，扩展名 .txt） */
-function annotationPath(outputDir, imageRel) {
+/** 获取标注文件路径（与图片同目录，扩展名 .txt，存在 inputDir 内） */
+function annotationPath(inputDir, imageRel) {
   const parsed = path.parse(imageRel)
-  return path.join(outputDir, 'labels', parsed.dir, parsed.name + '.txt')
+  return path.join(inputDir, parsed.dir, parsed.name + '.txt')
 }
 
 /** 获取图片在输出目录的对应路径 */
@@ -144,7 +144,7 @@ export default {
 
     // 检查每张图是否已有标注
     const items = images.map(rel => {
-      const annFile = annotationPath(outputDir, rel)
+      const annFile = annotationPath(inputDir, rel)
       const hasAnnotation = fs.existsSync(annFile)
       let boxCount = 0
       if (hasAnnotation) {
@@ -192,8 +192,7 @@ export default {
     const file = u.searchParams.get('file')
     if (!file) return send(res, 400, { error: 'missing file param' })
 
-    const outputDir = cfg.outputDir || path.join(path.dirname(cfg.inputDir), 'yolo-dataset')
-    const annFile = annotationPath(outputDir, file)
+    const annFile = annotationPath(cfg.inputDir, file)
 
     if (req.method === 'GET') {
       if (!fs.existsSync(annFile)) return send(res, 200, { boxes: [] })
@@ -246,7 +245,7 @@ export default {
     const annotated = []
     const annContents = new Map() // rel -> string
     for (const rel of images) {
-      const annFile = annotationPath(outputDir, rel)
+      const annFile = annotationPath(inputDir, rel)
       if (fs.existsSync(annFile)) {
         annotated.push(rel)
         annContents.set(rel, fs.readFileSync(annFile, 'utf8'))
