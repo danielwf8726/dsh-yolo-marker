@@ -253,13 +253,31 @@ export default {
 
     if (!annotated.length) return send(res, 400, { error: '没有任何已标注的图片' })
 
-    // 随机打乱并拆分 train/val
-    const shuffled = [...annotated].sort(() => Math.random() - 0.5)
-    const valCount = Math.max(1, Math.round(shuffled.length * valRatio))
-    const valSet = new Set(shuffled.slice(0, valCount))
-    const trainSet = new Set(shuffled.slice(valCount))
+    // 基于文件名哈希的确定性拆分：同一张图无论导出多少次都落在同一集合
+    // 改 valRatio 时只有边界附近的图会换集合，不会全盘洗牌
+    const crypto = await import('node:crypto')
+    const hashVal = (name) => {
+      const h = crypto.createHash('md5').update(name).digest()
+      return ((h[0] << 8 | h[1]) % 10000) / 10000 // 0~0.9999
+    }
+    const valThreshold = Math.min(Math.max(valRatio, 0), 1)
+    const valSet = new Set()
+    const trainSet = new Set()
+    for (const rel of annotated) {
+      if (hashVal(rel) < valThreshold) valSet.add(rel)
+      else trainSet.add(rel)
+    }
+    // 保底：至少一张进 val（如果标注图 > 1）
+    if (valSet.size === 0 && annotated.length > 1) {
+      const first = annotated[0]
+      trainSet.delete(first)
+      valSet.add(first)
+    }
 
-    // 创建目录结构
+    // 清空输出目录后重建，避免历史残留
+    if (fs.existsSync(outputDir)) {
+      fs.rmSync(outputDir, { recursive: true, force: true })
+    }
     const dirs = [
       path.join(outputDir, 'images', 'train'),
       path.join(outputDir, 'images', 'val'),
