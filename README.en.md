@@ -19,11 +19,11 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for
 
 ### Annotation Page
 
-<img src="./docs/screenshot-annotate-v3.png" alt="Annotation page" width="800" />
+<img src="https://cdn.jsdelivr.net/gh/danielwf8726/dsh-yolo-marker@main/docs/screenshot-annotate-v3.png" alt="Annotation page" width="800" />
 
 ### Settings Page
 
-<img src="./docs/screenshot-settings.png" alt="Settings page" width="600" />
+<img src="https://cdn.jsdelivr.net/gh/danielwf8726/dsh-yolo-marker@main/docs/screenshot-settings.png" alt="Settings page" width="600" />
 
 ## Features
 

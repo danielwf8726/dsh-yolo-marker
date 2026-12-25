@@ -19,11 +19,11 @@
 
 ### 标注页面
 
-<img src="./docs/screenshot-annotate-v3.png" alt="标注页面" width="800" />
+<img src="https://cdn.jsdelivr.net/gh/danielwf8726/dsh-yolo-marker@main/docs/screenshot-annotate-v3.png" alt="标注页面" width="800" />
 
 ### 设置页面
 
-<img src="./docs/screenshot-settings.png" alt="设置页面" width="600" />
+<img src="https://cdn.jsdelivr.net/gh/danielwf8726/dsh-yolo-marker@main/docs/screenshot-settings.png" alt="设置页面" width="600" />
 
 ## 功能
 
